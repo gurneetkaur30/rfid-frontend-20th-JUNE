@@ -1,0 +1,135 @@
+RFID Dashboard Frontend Requirements and Run Guide
+=================================================
+
+Project type:
+- Frontend web app built with React + Vite
+- Package manager: npm
+- Runtime needed: Node.js
+
+Important:
+- This is not a Python project, so this file is a human-readable requirements guide.
+- There is no Python `pip install -r requirements.txt` flow for this dashboard.
+
+What must be installed
+----------------------
+
+1. Node.js
+- Recommended: Node.js 18 or newer
+- npm is included with Node.js
+
+2. Git
+- Optional, only needed if you are cloning/downloading updates from a repository
+
+Frontend package dependencies used by this project
+--------------------------------------------------
+
+Production dependencies:
+- clsx ^2.1.1
+- lucide-react ^0.563.0
+- pg ^8.20.0
+- react ^18.3.1
+- react-dom ^18.3.1
+- react-router-dom ^7.13.0
+- recharts ^3.7.0
+- tailwind-merge ^3.4.0
+
+Development dependencies:
+- @types/react ^18.3.3
+- @types/react-dom ^18.3.0
+- @vitejs/plugin-basic-ssl ^1.1.0
+- @vitejs/plugin-react ^4.3.1
+- autoprefixer ^10.4.23
+- eslint ^9.9.0
+- eslint-plugin-react ^7.35.0
+- eslint-plugin-react-hooks ^5.1.0-rc.0
+- eslint-plugin-react-refresh ^0.4.9
+- globals ^15.9.0
+- postcss ^8.5.6
+- tailwindcss ^3.4.1
+- vite ^5.4.1
+
+How to install everything
+-------------------------
+
+Open a terminal in the project folder and run:
+
+```bash
+npm install
+```
+
+This installs all packages listed in `package.json`.
+
+How to run the dashboard
+------------------------
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Then open the local URL shown in the terminal.
+
+Other useful commands
+---------------------
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Preview the production build locally:
+
+```bash
+npm run preview
+```
+
+Run lint checks:
+
+```bash
+npm run lint
+```
+
+API / backend notes
+-------------------
+
+- This frontend uses API calls from `src/lib/api.js`.
+- By default, the app uses `VITE_API_BASE_URL` if provided.
+- If `VITE_API_BASE_URL` is not set, requests go to `/api`.
+- In development, Vite proxies `/api` to:
+
+```text
+https://192.168.1.100:8000
+```
+
+- The Vite dev server is configured to use HTTPS.
+
+Optional environment setup
+--------------------------
+
+If you want to point the frontend to a different backend, create a `.env` file in the project root with:
+
+```env
+VITE_API_BASE_URL=https://your-backend-url
+```
+
+If you do not have the backend running, pages that depend on live API data may not work correctly.
+
+Fresh setup steps
+-----------------
+
+1. Install Node.js 18+
+2. Open terminal in this project folder
+3. Run `npm install`
+4. Run `npm run dev`
+5. Open the URL shown in the terminal
+
+Project folder
+--------------
+
+Run all commands from:
+
+```text
+e:\3.4 frontend
+```
